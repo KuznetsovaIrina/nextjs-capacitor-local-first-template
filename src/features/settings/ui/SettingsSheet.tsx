@@ -3,10 +3,10 @@
 import { Sheet } from "@/shared/ui/Sheet";
 import { useSettingsSheet } from "../hooks/settingsSheet";
 import { Settings } from "../model/settingsSheet.types";
+import { ThemeSettings } from "./ThemeSettings";
 
 const SHEET_TITLES = {
-  test1: "TEST 1",
-  test2: "test 2",
+  theme: "Тема оформления",
 } as const;
 
 function getSettingsTitle(settings: Settings): string {
@@ -28,8 +28,7 @@ export function SettingsSheet() {
       onOpenChange={(open) => !open && close()}
       title={getSettingsTitle(settings)}
     >
-      {settings.kind === "test1" && <div>Это тестовая настройка</div>}
-      {settings.kind === "test2" && <div>Это тестовая настройка</div>}
+      {settings.kind === "theme" && <ThemeSettings />}
     </Sheet>
   );
 }

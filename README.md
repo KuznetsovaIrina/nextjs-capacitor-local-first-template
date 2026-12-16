@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Шаблон local-first мобильного приложения
 
-## Getting Started
+Стартовый проект для мобильного приложения на Next.js и Capacitor. Интерфейс работает как статический web export и может быть упакован для Android и iOS. Постоянные данные хранятся на устройстве в IndexedDB через Dexie; backend не требуется.
 
-First, run the development server:
+## Возможности и технологии
+
+- Next.js App Router, React и TypeScript
+- Tailwind CSS и CSS-переменные для светлой и тёмной тем
+- Zustand для навигации и временного UI-состояния
+- Dexie / IndexedDB для локальных данных
+- Capacitor для Android и iOS
+- Тема приложения: светлая, тёмная или системная
+
+Шаблон включает основу экранов, вкладок, онбординга, глобального Settings Sheet и слоёв data. Доменные сценарии и модели данных нужно адаптировать под конкретное приложение.
+
+## Начало работы
+
+Установите актуальную LTS-версию Node.js, затем выполните:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000). Проверки и production-сборка:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js экспортирует статические файлы в `out/`; Capacitor использует эту папку как `webDir`. После сборки синхронизируйте web-файлы с native-проектами:
 
-## Learn More
+```bash
+npx cap sync
+```
 
-To learn more about Next.js, take a look at the following resources:
+Если native-проект ещё не создан, сначала добавьте платформу, например `npx cap add android`, затем откройте его через `npx cap open android`. Для iOS требуется macOS и Xcode.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Как адаптировать шаблон
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Замените `Моё приложение` в `capacitor.config.ts` и метаданных в `src/app/layout.tsx` на название своего приложения.
+2. Задайте уникальный reverse-domain `appId` в `capacitor.config.ts` до первой публикации. После выпуска приложения не меняйте его без необходимости: магазины приложений считают его идентификатором приложения.
+3. Замените изображения в `assets/` своими и сгенерируйте native-ресурсы с помощью Capacitor Assets, если они нужны.
+4. Опишите доменные сущности и реализуйте сценарии чтения/изменения через data layer.
+5. Настройки приложения доступны на вкладке «Настройки». Вариант «Как в системе» реагирует на изменение оформления устройства.
 
-## Deploy on Vercel
+## Структура проекта
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+├── app/        # Next.js entry point, bootstrap и навигация приложения
+├── screens/    # Основные экраны и layout
+├── features/   # Пользовательские сценарии, включая настройки и sheets
+├── data/
+│   ├── hooks/      # React hooks для чтения данных
+│   ├── queries/    # Чтение и сборка данных
+│   ├── repo/       # Простые операции с таблицами Dexie
+│   └── services/   # Изменения данных и бизнес-сценарии
+└── shared/     # Общие UI-компоненты и утилиты
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Предпочтительный поток чтения: `Screen → Hook → Query → Repository → Dexie`. Для изменений: `UI → Service → Repository → Dexie`. Не обращайтесь к Dexie напрямую из React-компонентов. Dexie — источник истины для постоянных данных; Zustand оставьте для состояния интерфейса и навигации.
+
+## Архитектурные улучшения на будущее
+
+Сейчас это компактный каркас, а не готовая универсальная платформа. Развивайте его по мере появления реальных сценариев:
+
+1. **Закреплять границу data layer.** Чтение настроек проходит через query и data hook, завершение онбординга — через service. Для новых сценариев придерживайтесь того же разделения между чтением, изменениями и UI.
+2. **Добавлять слои вместе с доменной логикой.** Для новых сущностей создавайте repository, query и service по мере необходимости; не создавайте пустые абстракции заранее. Типы Day, Thought и Finding сейчас объявлены рядом с базой в `src/data/db.ts`; когда появятся реальные сценарии, вынесите доменные типы в `entities/`.
+3. **Защитить данные тестами.** Добавьте тесты для сервисов, миграций Dexie и ключевых переходов навигации. В CI запускайте lint, проверки типов и сборку.
+4. **Проверить offline-сборку.** Шрифты подключены через `next/font/google`, поэтому при первой сборке может требоваться сеть. Если сборка должна быть полностью автономной, храните необходимые файлы шрифтов в проекте.
+5. **Уточнить политику хранения.** IndexedDB хранится локально и сама по себе не синхронизирует данные между устройствами. Если приложению понадобятся экспорт, импорт или синхронизация, спроектируйте это отдельно, сохраняя local-first поведение.

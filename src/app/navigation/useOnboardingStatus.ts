@@ -1,16 +1,11 @@
-import { useLiveQuery } from "dexie-react-hooks";
-import { Settings } from "@/data/repo/settings.types";
-import { settingsRepo } from "@/data/repo/settingsRepo";
+import { useAppSettings } from "@/data/hooks/useAppSettings";
 
 export function useOnboardingStatus() {
-  const settings = useLiveQuery<Settings | null>(async () => {
-    const value = await settingsRepo.get();
-    return value ?? null;
-  }, []);
+  const { settings, isLoading } = useAppSettings();
 
   return {
     settings,
-    isLoading: settings === undefined,
+    isLoading,
     onboardingCompleted: settings?.onboardingCompleted ?? false,
   };
 }

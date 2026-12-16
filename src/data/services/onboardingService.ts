@@ -1,12 +1,12 @@
 import { db } from "@/data/db";
-import { Settings } from "@/data/repo/settings.types";
-import { SETTINGS_ID } from "@/data/repo/settingsRepo";
+import type { Settings } from "@/data/repo/settings.types";
+import { SETTINGS_ID, settingsRepo } from "@/data/repo/settingsRepo";
 
-export async function completeOnboarding() {
+export async function completeOnboarding(): Promise<void> {
   const now = new Date().toISOString();
 
   await db.transaction("rw", [db.settings], async () => {
-    const settings = await db.settings.get(SETTINGS_ID);
+    const settings = await settingsRepo.get();
 
     const nextSettings: Settings = settings
       ? {
@@ -22,6 +22,6 @@ export async function completeOnboarding() {
           updatedAt: now,
         };
 
-    await db.settings.put(nextSettings);
+    await settingsRepo.put(nextSettings);
   });
 }
