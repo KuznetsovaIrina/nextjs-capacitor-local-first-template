@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  /* Background / paper */
+  --background: #f4f5f3;
+  --surface: #ffffff;
+  --surface-secondary: #eef1ef;
+
+  /* Text / ink */
+  --foreground: #252b29;
+  --muted: #68736f;
+
+  /* Borders */
+  --border: #dce2de;
+  --border-strong: #c5d0ca;
+
+  /* Accent */
+  --accent: #4169e1;
+  --accent-hover: #3156c5;
+
+  /* Note colors (light) */
+  --note-yellow: #f4edcf;
+  --note-green: #dfe9e2;
+  --note-blue: #e0e8f7;
+  --note-rose: #f1e2e4;
+  --note-peach: #f3e7dc;
+}
+
+.dark {
+  /* Background / dark paper */
+  --background: #191d1e;
+  --surface: #222829;
+  --surface-secondary: #293132;
+
+  /* Text / light ink */
+  --foreground: #e8eeeb;
+  --muted: #a4b0ab;
+
+  /* Borders */
+  --border: #374142;
+  --border-strong: #4a5758;
+
+  /* Accent */
+  --accent: #91a7ff;
+  --accent-hover: #a8b8ff;
+
+  /* Note colors (dark) */
+  --note-yellow: #514b35;
+  --note-green: #35493f;
+  --note-blue: #35415b;
+  --note-rose: #4c3b42;
+  --note-peach: #514237;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-lora);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-note-yellow: var(--note-yellow);
+  --color-note-green: var(--note-green);
+  --color-note-blue: var(--note-blue);
+  --color-note-rose: var(--note-rose);
+  --color-note-peach: var(--note-peach);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+}
+
+/* Scrollbars */
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
