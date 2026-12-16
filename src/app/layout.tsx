@@ -13,8 +13,8 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Отпустило",
-  description: "Вечерний ритуал завершения дня.",
+  title: "Мое приложение",
+  description: "Привет!",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

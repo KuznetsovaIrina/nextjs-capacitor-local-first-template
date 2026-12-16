@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.otpustilo.app",
+  appId: "com.myapp.app",
   appName: "Отпустило",
   webDir: "out",
   plugins: {

@@ -1,9 +1,9 @@
 "use client";
 
-import { OnboardingScreen } from "@/screen/OnboardingScreen";
+import { OnboardingScreen } from "@/screens/OnboardingScreen";
 import { MAIN_TAB, useNavigation } from "./navigation/navigation";
 import { AppBootstrap } from "./AppBootstrap";
-import { TabbedAppLayout } from "@/screen/layout/TabbedAppLayout";
+import { TabbedAppLayout } from "@/screens/layout/TabbedAppLayout";
 
 function AppContent() {
   const activeScreen = useNavigation((state) => state.activeScreen);
